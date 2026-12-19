@@ -26,3 +26,14 @@ name = "YAML"
 patterns = ["*.yaml", "*.yml"]
 grammar = "yaml/grammar.wasm"
 highlights = "yaml/highlights.scm"
+
+[[contributes.languages]]
+id = "xml"
+name = "XML"
+# And the files of other names that are XML.
+patterns = [
+    "*.xml", "*.xsd", "*.xsl", "*.xslt", "*.wsdl", "*.svg", "*.rss", "*.atom",
+    "*.plist", "*.entitlements", "*.xib", "*.storyboard", "*.csproj",
+]
+grammar = "xml/grammar.wasm"
+highlights = "xml/highlights.scm"

@@ -13,6 +13,8 @@
 #         4d727acca406c0020cffc6cf35516764f36c8e3dc4408e5ebe2cb35a947ec471
 #   yaml  tree-sitter-yaml 0.7.2
 #         53c223db85f05e34794f065454843b0668ebc15d240ada63e2b5939f43ce7c97
+#   xml   tree-sitter-xml 0.7.0, the grammar in its folder xml
+#         e670041f591d994f54d597ddcd8f4ebc930e282c4c76a42268743b71f0c8b6b3
 #
 # `cargo info <crate>@<version>` puts the sources in cargo's registry, where they are looked
 # for if no folder is given.
@@ -27,12 +29,15 @@ case $language in
 toml) crate=tree-sitter-toml-ng-0.7.0 ;;
 json) crate=tree-sitter-json-0.24.8 ;;
 yaml) crate=tree-sitter-yaml-0.7.2 ;;
+xml) crate=tree-sitter-xml-0.7.0 ;;
 *)
-    echo "usage: build.sh toml|json|yaml [the folder of the sources of its grammar]" >&2
+    echo "usage: build.sh toml|json|yaml|xml [the folder of the sources of its grammar]" >&2
     exit 2
     ;;
 esac
 source=${2:-$(echo "${CARGO_HOME:-$HOME/.cargo}"/registry/src/*/"$crate")}/src
+# A crate with several grammars has a folder for each.
+if [ ! -d "$source" ]; then source=${source%/src}/$language/src; fi
 tools=$(mktemp -d)
 trap 'rm -rf "$tools"' EXIT
 host=$(rustc -vV | sed -n 's/^host: //p')
