@@ -1,0 +1,13 @@
+# No entry: the plugin has no code. The IDE colours the files with the grammar and the query.
+id = "xmide.toml"
+name = "TOML"
+version = "0.1.0"
+api_version = "0.1"
+
+[[contributes.languages]]
+id = "toml"
+name = "TOML"
+# What cargo locks is TOML under another ending.
+patterns = ["*.toml", "Cargo.lock"]
+grammar = "grammar/toml.wasm"
+highlights = "queries/highlights.scm"
