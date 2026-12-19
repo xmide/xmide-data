@@ -11,21 +11,24 @@
 #         e9adc2c898ae49730e857d75be403da3f92bb81d8e37a2f918a08dd10de5ebb1
 #   json  tree-sitter-json 0.24.8
 #         4d727acca406c0020cffc6cf35516764f36c8e3dc4408e5ebe2cb35a947ec471
+#   yaml  tree-sitter-yaml 0.7.2
+#         53c223db85f05e34794f065454843b0668ebc15d240ada63e2b5939f43ce7c97
 #
 # `cargo info <crate>@<version>` puts the sources in cargo's registry, where they are looked
 # for if no folder is given.
 #
 # It needs a clang that knows the wasm32 target (Apple's does) and the rust-lld that comes
-# with Rust, called as the linker for WebAssembly, wasm-ld. The headers in include/ stand for
-# those of the C library.
+# with Rust, called as the linker for WebAssembly, wasm-ld. The headers in include/ declare
+# the few functions of the C library the grammars use, which the IDE gives them when they run.
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 language=${1:-}
 case $language in
 toml) crate=tree-sitter-toml-ng-0.7.0 ;;
 json) crate=tree-sitter-json-0.24.8 ;;
+yaml) crate=tree-sitter-yaml-0.7.2 ;;
 *)
-    echo "usage: build.sh toml|json [the folder of the sources of its grammar]" >&2
+    echo "usage: build.sh toml|json|yaml [the folder of the sources of its grammar]" >&2
     exit 2
     ;;
 esac

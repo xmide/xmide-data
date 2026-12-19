@@ -6,8 +6,10 @@ The plugin of xmide for the languages data is written in. With it, their files a
   `Cargo.lock`. The names of tables stand out from the keys of their values.
 - JSON: `*.json`, `*.jsonc`, `*.geojson` and `*.webmanifest`, also with comments. The keys
   stand out from the strings that are values.
+- YAML: `*.yaml` and `*.yml`. The keys stand out from the values, and so do the names given
+  to values (`&name`) and where they are used (`*name`).
 
-YAML and XML are to come.
+XML is to come.
 
 It has no code: it is a manifest, and for each language a
 [tree-sitter](https://tree-sitter.github.io) grammar and the query that says what to colour,
@@ -28,7 +30,7 @@ XMIDE_PLUGINS_DIR=.. cargo run
 ## What is in it
 
 - `xmide-plugin.toml`: the manifest.
-- A folder for each language, `toml` and `json`:
+- A folder for each language, `toml`, `json` and `yaml`:
   - `grammar.wasm`: the grammar, the same file for every machine;
   - `highlights.scm`: what to colour, and as what;
   - `LICENSE`: the licence of the grammar, and of the query it comes with.
@@ -42,3 +44,4 @@ based on the one that comes with its grammar.
 - TOML: [tree-sitter-toml](https://github.com/tree-sitter-grammars/tree-sitter-toml) 0.7.0,
   the crate `tree-sitter-toml-ng`.
 - JSON: [tree-sitter-json](https://github.com/tree-sitter/tree-sitter-json) 0.24.8.
+- YAML: [tree-sitter-yaml](https://github.com/tree-sitter-grammars/tree-sitter-yaml) 0.7.2.

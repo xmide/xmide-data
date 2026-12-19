@@ -19,3 +19,10 @@ name = "JSON"
 patterns = ["*.json", "*.jsonc", "*.geojson", "*.webmanifest"]
 grammar = "json/grammar.wasm"
 highlights = "json/highlights.scm"
+
+[[contributes.languages]]
+id = "yaml"
+name = "YAML"
+patterns = ["*.yaml", "*.yml"]
+grammar = "yaml/grammar.wasm"
+highlights = "yaml/highlights.scm"

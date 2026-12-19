@@ -1,2 +1,2 @@
-/* The one header of the C library the grammar includes. It uses nothing of it. */
 #include <stddef.h>
+void *malloc(size_t); void *calloc(size_t, size_t); void *realloc(void *, size_t); void free(void *); void abort(void);
