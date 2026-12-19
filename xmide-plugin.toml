@@ -1,6 +1,7 @@
-# No entry: the plugin has no code. The IDE colours the files with the grammar and the query.
-id = "xmide.toml"
-name = "TOML"
+# The languages data is written in. No entry: the plugin has no code. The IDE colours the files
+# with the grammar and the query of each language.
+id = "xmide.data"
+name = "Data Formats"
 version = "0.1.0"
 api_version = "0.1"
 
