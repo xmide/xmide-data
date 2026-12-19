@@ -1,0 +1,51 @@
+#!/bin/sh
+# Builds the grammar of a language, <language>/grammar.wasm, as `tree-sitter build --wasm`
+# would make it.
+#
+#   ./build.sh <language> [the folder of the sources of its grammar]
+#
+# The grammars are published on crates.io, all under the MIT licence (<language>/LICENSE).
+# The files here were built from these, unchanged:
+#
+#   toml  tree-sitter-toml-ng 0.7.0  SHA-256 of the crate:
+#         e9adc2c898ae49730e857d75be403da3f92bb81d8e37a2f918a08dd10de5ebb1
+#   json  tree-sitter-json 0.24.8
+#         4d727acca406c0020cffc6cf35516764f36c8e3dc4408e5ebe2cb35a947ec471
+#
+# `cargo info <crate>@<version>` puts the sources in cargo's registry, where they are looked
+# for if no folder is given.
+#
+# It needs a clang that knows the wasm32 target (Apple's does) and the rust-lld that comes
+# with Rust, called as the linker for WebAssembly, wasm-ld. The headers in include/ stand for
+# those of the C library.
+set -eu
+here=$(cd "$(dirname "$0")" && pwd)
+language=${1:-}
+case $language in
+toml) crate=tree-sitter-toml-ng-0.7.0 ;;
+json) crate=tree-sitter-json-0.24.8 ;;
+*)
+    echo "usage: build.sh toml|json [the folder of the sources of its grammar]" >&2
+    exit 2
+    ;;
+esac
+source=${2:-$(echo "${CARGO_HOME:-$HOME/.cargo}"/registry/src/*/"$crate")}/src
+tools=$(mktemp -d)
+trap 'rm -rf "$tools"' EXIT
+host=$(rustc -vV | sed -n 's/^host: //p')
+sysroot=$(rustc --print sysroot)
+# The linker may need the LLVM library of Rust, which it does not find by itself.
+cat >"$tools/wasm-ld" <<END
+#!/bin/sh
+export DYLD_LIBRARY_PATH="$sysroot/lib" LD_LIBRARY_PATH="$sysroot/lib"
+exec "$sysroot/lib/rustlib/$host/bin/rust-lld" -flavor wasm "\$@"
+END
+chmod +x "$tools/wasm-ld"
+# Not every grammar has a scanner of its own.
+set -- "$source/parser.c"
+if [ -f "$source/scanner.c" ]; then set -- "$@" "$source/scanner.c"; fi
+PATH="$tools:$PATH" clang --target=wasm32-unknown-unknown -ffreestanding -nostdlib \
+    -fPIC -shared -Os -fvisibility=hidden -fno-exceptions \
+    -I "$here/include" -I "$source" \
+    -Wl,--export="tree_sitter_$language" -Wl,--allow-undefined -Wl,--no-entry \
+    -o "$here/$language/grammar.wasm" "$@"

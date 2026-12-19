@@ -1,5 +1,5 @@
 ; What to colour in a TOML file, from the query that comes with tree-sitter-toml-ng 0.7.0
-; (grammar/LICENSE). The first part of a capture's name is what xmide goes by. Of several
+; (LICENSE). The first part of a capture's name is what xmide goes by. Of several
 ; patterns for the same text, the last one wins.
 
 ; Keys. Those that name a table stand out from those of its values. The key `a.b.c` is a

@@ -10,5 +10,12 @@ id = "toml"
 name = "TOML"
 # What cargo locks is TOML under another ending.
 patterns = ["*.toml", "Cargo.lock"]
-grammar = "grammar/toml.wasm"
-highlights = "queries/highlights.scm"
+grammar = "toml/grammar.wasm"
+highlights = "toml/highlights.scm"
+
+[[contributes.languages]]
+id = "json"
+name = "JSON"
+patterns = ["*.json", "*.jsonc", "*.geojson", "*.webmanifest"]
+grammar = "json/grammar.wasm"
+highlights = "json/highlights.scm"

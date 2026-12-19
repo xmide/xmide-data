@@ -4,8 +4,10 @@ The plugin of xmide for the languages data is written in. With it, their files a
 
 - TOML: `Cargo.toml`, `.xmide/run.toml`, `xmide-plugin.toml` and any other `*.toml`, and
   `Cargo.lock`. The names of tables stand out from the keys of their values.
+- JSON: `*.json`, `*.jsonc`, `*.geojson` and `*.webmanifest`, also with comments. The keys
+  stand out from the strings that are values.
 
-JSON, YAML and XML are to come.
+YAML and XML are to come.
 
 It has no code: it is a manifest, and for each language a
 [tree-sitter](https://tree-sitter.github.io) grammar and the query that says what to colour,
@@ -26,13 +28,17 @@ XMIDE_PLUGINS_DIR=.. cargo run
 ## What is in it
 
 - `xmide-plugin.toml`: the manifest.
-- `queries/highlights.scm`: what to colour in TOML, and as what.
-- `grammar/toml.wasm`: the grammar of TOML, the same file for every machine.
-- `grammar/build.sh`: builds it again, for another version of the grammar. It says what it
-  needs.
+- A folder for each language, `toml` and `json`:
+  - `grammar.wasm`: the grammar, the same file for every machine;
+  - `highlights.scm`: what to colour, and as what;
+  - `LICENSE`: the licence of the grammar, and of the query it comes with.
+- `build.sh`: builds a grammar again, for another version of it. It says what it needs.
 
-## The grammar of TOML
+## The grammars
 
-It is [tree-sitter-toml](https://github.com/tree-sitter-grammars/tree-sitter-toml) 0.7.0,
-published on crates.io as `tree-sitter-toml-ng`, unchanged. It is under the MIT licence, in
-`grammar/LICENSE`, as is the query it comes with, which the one here is based on.
+All are published on crates.io and used unchanged, under the MIT licence. Each query here is
+based on the one that comes with its grammar.
+
+- TOML: [tree-sitter-toml](https://github.com/tree-sitter-grammars/tree-sitter-toml) 0.7.0,
+  the crate `tree-sitter-toml-ng`.
+- JSON: [tree-sitter-json](https://github.com/tree-sitter/tree-sitter-json) 0.24.8.
