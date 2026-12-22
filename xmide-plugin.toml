@@ -37,3 +37,10 @@ patterns = [
 ]
 grammar = "xml/grammar.wasm"
 highlights = "xml/highlights.scm"
+
+[[contributes.languages]]
+id = "dotenv"
+name = "Env"
+patterns = [".env", ".env.*", "*.env"]
+grammar = "dotenv/grammar.wasm"
+highlights = "dotenv/highlights.scm"

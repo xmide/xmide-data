@@ -10,6 +10,8 @@ The plugin of xmide for the languages data is written in. With it, their files a
   to values (`&name`) and where they are used (`*name`).
 - XML: `*.xml` and other files that are XML, as `*.svg`, `*.xsd`, `*.xsl` and `*.plist` (the
   list is in `xmide-plugin.toml`). The text between the tags has no colour.
+- Env files: `.env`, `.env.*` (as `.env.example`) and `*.env`. The names stand out from the
+  values, and so do the references to other names in them (`${NAME}`).
 
 It has no code: it is a manifest, and for each language a
 [tree-sitter](https://tree-sitter.github.io) grammar and the query that says what to colour,
@@ -30,7 +32,7 @@ XMIDE_PLUGINS_DIR=.. cargo run
 ## What is in it
 
 - `xmide-plugin.toml`: the manifest.
-- A folder for each language, `toml`, `json`, `yaml` and `xml`:
+- A folder for each language, `toml`, `json`, `yaml`, `xml` and `dotenv`:
   - `grammar.wasm`: the grammar, the same file for every machine;
   - `highlights.scm`: what to colour, and as what;
   - `LICENSE`: the licence of the grammar, and of the query it comes with.
@@ -38,11 +40,12 @@ XMIDE_PLUGINS_DIR=.. cargo run
 
 ## The grammars
 
-All are published on crates.io and used unchanged, under the MIT licence. Each query here is
-based on the one that comes with its grammar.
+All are used unchanged, under the MIT licence, and all but the last are published on
+crates.io. Each query here is based on the one that comes with its grammar.
 
 - TOML: [tree-sitter-toml](https://github.com/tree-sitter-grammars/tree-sitter-toml) 0.7.0,
   the crate `tree-sitter-toml-ng`.
 - JSON: [tree-sitter-json](https://github.com/tree-sitter/tree-sitter-json) 0.24.8.
 - YAML: [tree-sitter-yaml](https://github.com/tree-sitter-grammars/tree-sitter-yaml) 0.7.2.
 - XML: [tree-sitter-xml](https://github.com/tree-sitter-grammars/tree-sitter-xml) 0.7.0.
+- Env files: [tree-sitter-dotenv](https://github.com/pnx/tree-sitter-dotenv) 1.1.4.
