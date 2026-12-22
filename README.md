@@ -4,14 +4,17 @@ The plugin of xmide for the languages data is written in. With it, their files a
 
 - TOML: `Cargo.toml`, `.xmide/run.toml`, `xmide-plugin.toml` and any other `*.toml`, and
   `Cargo.lock`. The names of tables stand out from the keys of their values.
-- JSON: `*.json`, `*.jsonc`, `*.geojson` and `*.webmanifest`, also with comments. The keys
-  stand out from the strings that are values.
+- JSON: `*.json`, `*.geojson` and `*.webmanifest`, and JSON with comments, `*.jsonc`. The keys
+  stand out from the strings that are values. Comments are coloured in all of them.
 - YAML: `*.yaml` and `*.yml`. The keys stand out from the values, and so do the names given
   to values (`&name`) and where they are used (`*name`).
 - XML: `*.xml` and other files that are XML, as `*.svg`, `*.xsd`, `*.xsl` and `*.plist` (the
   list is in `xmide-plugin.toml`). The text between the tags has no colour.
 - Env files: `.env`, `.env.*` (as `.env.example`) and `*.env`. The names stand out from the
   values, and so do the references to other names in them (`${NAME}`).
+
+**Toggle Line Comment** (cmd-/) comments out and back in, in all of them but JSON, which has no
+comments; `*.jsonc` has. **Toggle Block Comment** (shift-alt-a) does in XML and `*.jsonc`.
 
 It has no code: it is a manifest, and for each language a
 [tree-sitter](https://tree-sitter.github.io) grammar and the query that says what to colour,

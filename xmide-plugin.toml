@@ -12,13 +12,26 @@ name = "TOML"
 patterns = ["*.toml", "Cargo.lock"]
 grammar = "toml/grammar.wasm"
 highlights = "toml/highlights.scm"
+# How comments are written, for commenting out and back in.
+line_comment = "#"
 
 [[contributes.languages]]
 id = "json"
 name = "JSON"
-patterns = ["*.json", "*.jsonc", "*.geojson", "*.webmanifest"]
+patterns = ["*.json", "*.geojson", "*.webmanifest"]
 grammar = "json/grammar.wasm"
 highlights = "json/highlights.scm"
+
+# A language apart, as for language servers: JSON itself has no comments.
+[[contributes.languages]]
+id = "jsonc"
+name = "JSON with Comments"
+patterns = ["*.jsonc"]
+grammar = "json/grammar.wasm"
+grammar-name = "json"
+highlights = "json/highlights.scm"
+line_comment = "//"
+block_comment = ["/*", "*/"]
 
 [[contributes.languages]]
 id = "yaml"
@@ -26,6 +39,7 @@ name = "YAML"
 patterns = ["*.yaml", "*.yml"]
 grammar = "yaml/grammar.wasm"
 highlights = "yaml/highlights.scm"
+line_comment = "#"
 
 [[contributes.languages]]
 id = "xml"
@@ -37,6 +51,7 @@ patterns = [
 ]
 grammar = "xml/grammar.wasm"
 highlights = "xml/highlights.scm"
+block_comment = ["<!--", "-->"]
 
 [[contributes.languages]]
 id = "dotenv"
@@ -44,3 +59,4 @@ name = "Env"
 patterns = [".env", ".env.*", "*.env"]
 grammar = "dotenv/grammar.wasm"
 highlights = "dotenv/highlights.scm"
+line_comment = "#"
